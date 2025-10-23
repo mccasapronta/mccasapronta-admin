@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Horário (consulta)</h3>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('schedule_view', data=prev_week) }}">◀ Semana anterior</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('schedule_view', data=next_week) }}">Semana seguinte ▶</a>
+  </div>
+  <div class="text-muted">
+    Semana de {{ days[0].strftime('%d/%m/%Y') }} a {{ (days[-1]).strftime('%d/%m/%Y') }}
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered align-middle">
+    <thead>
+      <tr>
+        <th style="width: 100px;">Hora</th>
+        {% for d in days %}
+          <th>{{ d.strftime('%a %d/%m') }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+    {% for row in range(week[0]|length) %}
+      <tr>
+        <th>{{ week[0][row].strftime('%H:%M') }}</th>
+        {% for col in range(days|length) %}
+          {% set slot = week[col][row] %}
+
+          {# descobrir se há booking que ocupa este slot: comparamos start/end NAIVE #}
+          {% set ns = namespace(item=None) %}
+          {% for item in bookings_by_day[col] %}
+            {% if item.start <= slot < item.end and ns.item is none %}
+              {% set ns.item = item %}
+            {% endif %}
+          {% endfor %}
+
+          {# escolher classe por tipo de Estado #}
+          {% set cls = '' %}
+          {% if ns.item %}
+            {% set b = ns.item.booking %}
+            {% if b.status == 'Confirmado' %}
+              {% set cls = 'table-success' %}
+            {% elif b.status == 'Pendente' %}
+              {% set cls = 'table-warning' %}
+            {% elif b.status == 'Anulado' %}
+              {% set cls = 'table-danger' %}
+            {% elif b.status == 'Concluído' %}
+              {% set cls = 'table-secondary' %}
+            {% endif %}
+          {% endif %}
+
+          
+          <td class="{{ cls }}">
+            {% if ns.item %}
+              {% set b = ns.item.booking %}
+              <div><strong>{{ b.customer.name }}</strong></div>
+              <div class="small text-muted">
+                {{ b.cleaning_type }} • €{{ '%.2f'|format(b.cost_eur) }}<br>
+                {{ ns.item.start.strftime('%H:%M') }}–{{ ns.item.end.strftime('%H:%M') }}
+              </div>
+            {% else %}
+              <span class="text-success small">Disponível</span>
+            {% endif %}
+          </td>
+          
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="text-muted">Mostra Segunda–Sábado, 08:00–18:00, intervalos de 30 min. Pedidos <em>Confirmados</em> ocupam todos os blocos da sua duração.</p>
+{% endblock %}

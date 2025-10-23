@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Definições de Marca/Layout</h3>
+<form method="post" class="row g-3">
+<div class="col-md-4">
+<label class="form-label">Logo (URL)</label>
+<input name="company_logo_url" class="form-control" value="{{ settings.company_logo_url }}">
+</div>
+<div class="col-md-4">
+<label class="form-label">Fundo</label>
+<select name="background_choice" class="form-select">
+<option value="claro" {% if settings.background_choice=='claro' %}selected{% endif %}>Claro</option>
+<option value="escuro" {% if settings.background_choice=='escuro' %}selected{% endif %}>Escuro</option>
+<option value="imagem" {% if settings.background_choice=='imagem' %}selected{% endif %}>Imagem</option>
+</select>
+</div>
+<div class="col-md-4">
+<label class="form-label">URL da Imagem de Fundo</label>
+<input name="background_image_url" class="form-control" value="{{ settings.background_image_url }}" placeholder="Usado se Fundo=Imagem">
+</div>
+<div class="col-12 d-flex gap-2">
+<button class="btn btn-primary">Guardar</button>
+<a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Voltar</a>
+</div>
+</form>
+{% endblock %}

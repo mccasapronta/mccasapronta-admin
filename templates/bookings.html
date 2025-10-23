@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h3>Pedidos</h3>
+<a href="{{ url_for('booking_new') }}" class="btn btn-primary">Novo Pedido</a>
+</div>
+<form class="row g-2 mb-3">
+<div class="col-md-3">
+<select name="status" class="form-select">
+<option value="">Todos os estados</option>
+{% for s in STATUS %}
+<option value="{{ s }}" {% if request.args.get('status')==s %}selected{% endif %}>{{ s }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="col-md-5">
+<input type="text" name="q" class="form-control" placeholder="Procurar por cliente/telefone" value="{{ q }}">
+</div>
+<div class="col-md-2">
+<button class="btn btn-outline-secondary w-100">Filtrar</button>
+</div>
+</form>
+<table class="table table-hover align-middle">
+<thead><tr><th>Cliente</th><th>Tipo</th><th>Sup.</th><th>Custo</th><th>Preferência</th><th>Agendado</th><th>Estado</th><th></th></tr></thead>
+<tbody>
+{% for b in bookings %}
+<tr>
+<td>{{ b.customer.name }}</td>
+<td>{{ b.cleaning_type }}</td>
+<td>{{ b.supplies_option }}</td>
+<td>€{{ '%.2f'|format(b.cost_eur) }}</td>
+<td>{{ b.preferred_weekday or '—' }} {{ b.preferred_shift or '' }}</td>
+<td>{{ b.scheduled_at|dt_local }}</td>
+<td><span class="badge bg-{{ 'success' if b.status=='Confirmado' else ('secondary' if b.status=='Concluído' else ('danger' if b.status=='Anulado' else 'warning')) }}">{{ b.status }}</span></td>
+<td class="text-end">
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('booking_edit', bid=b.id) }}">Editar</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

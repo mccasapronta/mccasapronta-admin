@@ -1,0 +1,15 @@
+body.claro { background-color: #f5f6f8; }
+body.escuro { background-color: #0f1115; color: #e8e8e8; }
+body.imagem { background-size: cover; background-position: center; }
+
+
+.card { border: none; border-radius: 1rem; }
+.navbar { border-bottom: 1px solid rgba(0,0,0,0.05); }
+.badge { font-size: .85rem; }
+.navbar-brand img { height: 90px; }  /* muda 56 para o que quiseres */
+
+.table-success  { background-color: #e7f6ec !important; }
+.table-warning  { background-color: #fff6e0 !important; }
+.table-info     { background-color: #e8f3ff !important; }
+.table-secondary{ background-color: #f1f3f5 !important; }
+

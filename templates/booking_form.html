@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ 'Editar Pedido' if booking else 'Novo Pedido' }}</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Cliente</label>
+    <select name="customer_id" class="form-select" required>
+      {% for c in customers %}
+        <option value="{{ c.id }}" {% if booking and booking.customer_id==c.id %}selected{% endif %}>
+          {{ c.name }} – {{ c.phone }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Preferência (Dia da Semana)</label>
+    <input name="preferred_weekday" class="form-control"
+           value="{{ booking.preferred_weekday if booking else '' }}" placeholder="ex. Segunda">
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Turno Preferido</label>
+    <select name="preferred_shift" class="form-select">
+      <option value=""></option>
+      {% for s in SHIFTS %}
+        <option value="{{ s }}" {% if booking and booking.preferred_shift==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Tipo de Limpeza</label>
+    <select name="cleaning_type" class="form-select" required>
+      {% for t in CLEAN_TYPES %}
+        <option value="{{ t }}" {% if booking and booking.cleaning_type==t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-5">
+    <label class="form-label">Detergentes/Equipamentos</label>
+    <select name="supplies_option" class="form-select" required>
+      {% for s in SUPPLIES %}
+        <option value="{{ s }}" {% if booking and booking.supplies_option==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Custo (€)</label>
+    <input name="cost_eur" type="number" step="0.01" class="form-control" required
+           value="{{ booking.cost_eur if booking else '' }}">
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Duração (horas)</label>
+    <input name="duration_hours" type="number" min="0.5" step="0.5" class="form-control"
+           value="{{ booking.duration_hours if booking else 2 }}">
+  </div>
+  
+
+  <div class="col-md-4">
+    <label class="form-label">Data/Hora Definitiva</label>
+    <input name="scheduled_at" type="datetime-local" class="form-control"
+      value="{{ booking.scheduled_at|dt_for_input if booking and booking.scheduled_at else '' }}">
+
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Estado</label>
+    <select name="status" class="form-select" required>
+      {% for s in STATUS %}
+        <option value="{{ s }}" {% if booking and booking.status==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Observações</label>
+    <textarea name="notes" class="form-control" rows="3">{{ booking.notes if booking else '' }}</textarea>
+  </div>
+
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('bookings_list') }}" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

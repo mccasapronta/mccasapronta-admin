@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3">
+<div class="col-md-3">
+<div class="card shadow-sm">
+<div class="card-body">
+<h6 class="text-muted">Clientes</h6>
+<div class="display-6">{{ totals.customers }}</div>
+</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="card shadow-sm">
+<div class="card-body">
+<h6 class="text-muted">Pedidos</h6>
+<div class="display-6">{{ totals.bookings }}</div>
+</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="card shadow-sm">
+<div class="card-body">
+<h6 class="text-muted">Confirmados</h6>
+<div class="display-6">{{ totals.confirmed }}</div>
+</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="card shadow-sm">
+<div class="card-body">
+<h6 class="text-muted">Concluídos</h6>
+<div class="display-6">{{ totals.concluded }}</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<a class="btn btn-primary" href="{{ url_for('booking_new') }}">Novo Pedido</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('customer_new') }}">Novo Cliente</a>
+</div>
+{% endblock %}
